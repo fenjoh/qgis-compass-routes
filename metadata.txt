@@ -6,9 +6,11 @@
 
 [general]
 name=Compass Routes
-qgisMinimumVersion=3.16
+qgisMinimumVersion=3.38
+qgisMaximumVersion=4.99
+supportsQt6=True
 description=This plugin creates vector layers that work with magnetic variation.
-version=0.4
+version=0.5
 author=Joe Berkovitz
 email=joseph.berkovitz@gmail.com
 about=Commands in this plugin are available under Plugins > Compass Routes:
@@ -38,6 +40,8 @@ changelog=
        fix broken azimuth calculation
     0.4:
        update to WMM2025
+    0.5:
+       support QGIS 4 / Qt6 (requires QGIS 3.38 or later)
 
 # Tags are comma separated with spaces allowed
 tags=magnetic, north, bearing, compass, declination, world magnetic model, route, navigation

@@ -3,7 +3,7 @@ import math
 from datetime import *
 
 from qgis.core import (
-    QgsPointXY, QgsPoint, QgsFeature, QgsGeometry, QgsField, QgsFields,
+    Qgis, QgsPointXY, QgsPoint, QgsFeature, QgsGeometry, QgsField, QgsFields,
     QgsProject, QgsUnitTypes, QgsWkbTypes, QgsCoordinateTransform,
     QgsLineString, QgsDistanceArea, QgsPalLayerSettings,
     QgsLabelLineSettings, QgsVectorLayer, QgsVectorLayerSimpleLabeling)
@@ -22,7 +22,7 @@ from qgis.core import (
     QgsProcessingParameterFeatureSink)
 
 from qgis.PyQt.QtGui import QIcon, QColor
-from qgis.PyQt.QtCore import QVariant, QUrl
+from qgis.PyQt.QtCore import QMetaType, QUrl
 
 from .utils import *
 from . import geomag
@@ -42,11 +42,11 @@ class CreateRouteLayerAlgorithm(QgsProcessingAlgorithm):
     def processAlgorithm(self, parameters, context, feedback):
         # obtain our output sink
         fields = QgsFields()
-        fields.append(QgsField('label', QVariant.String,'', 64))
+        fields.append(QgsField('label', QMetaType.Type.QString,'', 64))
 
         (sink, dest_id) = self.parameterAsSink(
             parameters, self.PrmOutputLayer, context, fields,
-            QgsWkbTypes.LineString, epsg4326)
+            Qgis.WkbType.LineString, epsg4326)
 
         sink
 

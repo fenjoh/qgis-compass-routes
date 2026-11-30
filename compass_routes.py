@@ -36,8 +36,6 @@ from . import geomag
 from datetime import *
 import math
 
-# Initialize Qt resources from file resources.py
-from .resources import *
 from .utils import *
 
 # Import the code for the dialog
@@ -172,8 +170,6 @@ class CompassRoutes:
 
     def initGui(self):
         """Create the menu entries and toolbar icons inside the QGIS GUI."""
-
-        icon_path = ':/plugins/compass_routes/icon.png'
 
         self.add_action(
             os.path.join(self.plugin_dir, 'svg/create_route_layer.svg'),

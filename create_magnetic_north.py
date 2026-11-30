@@ -3,7 +3,7 @@ import math
 from datetime import *
 
 from qgis.core import (
-    QgsPointXY, QgsPoint, QgsFeature, QgsGeometry, QgsField, QgsFields,
+    Qgis, QgsPointXY, QgsPoint, QgsFeature, QgsGeometry, QgsField, QgsFields,
     QgsProject, QgsUnitTypes, QgsWkbTypes, QgsCoordinateTransform,
     QgsLineString, QgsDistanceArea, QgsPalLayerSettings,
     QgsLabelLineSettings, QgsVectorLayer, QgsVectorLayerSimpleLabeling)
@@ -22,7 +22,7 @@ from qgis.core import (
     QgsProcessingParameterFeatureSink)
 
 from qgis.PyQt.QtGui import QIcon, QColor
-from qgis.PyQt.QtCore import QVariant, QUrl
+from qgis.PyQt.QtCore import QMetaType, QUrl
 
 from .utils import *
 from . import geomag
@@ -56,7 +56,7 @@ class CreateMagneticNorthAlgorithm(QgsProcessingAlgorithm):
             QgsProcessingParameterNumber(
                 self.PrmLineDistance,
                 tr('Distance between adjacent lines'),
-                QgsProcessingParameterNumber.Double,
+                Qgis.ProcessingNumberParameterType.Double,
                 defaultValue=1.0,
                 optional=False)
         )
@@ -64,7 +64,7 @@ class CreateMagneticNorthAlgorithm(QgsProcessingAlgorithm):
             QgsProcessingParameterNumber(
                 self.PrmTraceInterval,
                 tr('Tracing resolution of field lines'),
-                QgsProcessingParameterNumber.Double,
+                Qgis.ProcessingNumberParameterType.Double,
                 defaultValue=5.0,
                 optional=False)
         )
@@ -72,7 +72,7 @@ class CreateMagneticNorthAlgorithm(QgsProcessingAlgorithm):
             QgsProcessingParameterNumber(
                 self.PrmDistanceTolerance,
                 tr('Maximum distance error between lines (0=disregard)'),
-                QgsProcessingParameterNumber.Double,
+                Qgis.ProcessingNumberParameterType.Double,
                 defaultValue=0.05,
                 optional=False)
         )
@@ -80,7 +80,7 @@ class CreateMagneticNorthAlgorithm(QgsProcessingAlgorithm):
             QgsProcessingParameterNumber(
                 self.PrmVariationTolerance,
                 tr('Maximum variation error within a line (0=disregard)'),
-                QgsProcessingParameterNumber.Double,
+                Qgis.ProcessingNumberParameterType.Double,
                 defaultValue=0.05,
                 optional=False)
         )
@@ -107,13 +107,13 @@ class CreateMagneticNorthAlgorithm(QgsProcessingAlgorithm):
         distanceTolerance *= measureFactor
 
         f = QgsFields()
-        f.append(QgsField("trace", QVariant.Int))
-        f.append(QgsField("variation", QVariant.Double))
+        f.append(QgsField("trace", QMetaType.Type.Int))
+        f.append(QgsField("variation", QMetaType.Type.Double))
 
         # obtain our output sink
         (sink, dest_id) = self.parameterAsSink(
             parameters, self.PrmOutputLayer, context, f,
-            QgsWkbTypes.LineString, epsg4326)
+            Qgis.WkbType.LineString, epsg4326)
 
 
         # Determine the longitude step direction based on sign of the variation in the extent's center,

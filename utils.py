@@ -1,5 +1,5 @@
 import math
-from qgis.core import QgsUnitTypes, QgsPointXY, QgsCoordinateReferenceSystem, QgsDistanceArea
+from qgis.core import Qgis, QgsUnitTypes, QgsPointXY, QgsCoordinateReferenceSystem, QgsDistanceArea
 from qgis.PyQt.QtCore import QCoreApplication
 
 def tr(string):
@@ -13,23 +13,23 @@ def conversionToMeters(units):
     elif units == 1:  # Meters
         measureFactor = 1.0
     elif units == 2:  # Centimeters
-        measureFactor = QgsUnitTypes.fromUnitToUnitFactor(QgsUnitTypes.DistanceCentimeters, QgsUnitTypes.DistanceMeters)
+        measureFactor = QgsUnitTypes.fromUnitToUnitFactor(Qgis.DistanceUnit.Centimeters, Qgis.DistanceUnit.Meters)
     elif units == 3:  # Miles
-        measureFactor = QgsUnitTypes.fromUnitToUnitFactor(QgsUnitTypes.DistanceMiles, QgsUnitTypes.DistanceMeters)
+        measureFactor = QgsUnitTypes.fromUnitToUnitFactor(Qgis.DistanceUnit.Miles, Qgis.DistanceUnit.Meters)
     elif units == 4:  # Yards
-        measureFactor = QgsUnitTypes.fromUnitToUnitFactor(QgsUnitTypes.DistanceYards, QgsUnitTypes.DistanceMeters)
+        measureFactor = QgsUnitTypes.fromUnitToUnitFactor(Qgis.DistanceUnit.Yards, Qgis.DistanceUnit.Meters)
     elif units == 5:  # Feet
-        measureFactor = QgsUnitTypes.fromUnitToUnitFactor(QgsUnitTypes.DistanceFeet, QgsUnitTypes.DistanceMeters)
+        measureFactor = QgsUnitTypes.fromUnitToUnitFactor(Qgis.DistanceUnit.Feet, Qgis.DistanceUnit.Meters)
     elif units == 6:  # Inches
-        measureFactor = QgsUnitTypes.fromUnitToUnitFactor(QgsUnitTypes.DistanceFeet, QgsUnitTypes.DistanceMeters) / 12.0
+        measureFactor = QgsUnitTypes.fromUnitToUnitFactor(Qgis.DistanceUnit.Feet, Qgis.DistanceUnit.Meters) / 12.0
     elif units == 7:  # Nautical Miles
-        measureFactor = QgsUnitTypes.fromUnitToUnitFactor(QgsUnitTypes.DistanceNauticalMiles, QgsUnitTypes.DistanceMeters)
+        measureFactor = QgsUnitTypes.fromUnitToUnitFactor(Qgis.DistanceUnit.NauticalMiles, Qgis.DistanceUnit.Meters)
     return measureFactor
 
 epsg4326 = QgsCoordinateReferenceSystem("EPSG:4326")
 
-nmToMeters = QgsUnitTypes.fromUnitToUnitFactor(QgsUnitTypes.DistanceNauticalMiles, QgsUnitTypes.DistanceMeters)
-metersToFeet = QgsUnitTypes.fromUnitToUnitFactor(QgsUnitTypes.DistanceMeters, QgsUnitTypes.DistanceFeet)
+nmToMeters = QgsUnitTypes.fromUnitToUnitFactor(Qgis.DistanceUnit.NauticalMiles, Qgis.DistanceUnit.Meters)
+metersToFeet = QgsUnitTypes.fromUnitToUnitFactor(Qgis.DistanceUnit.Meters, Qgis.DistanceUnit.Feet)
 degToMeters = nmToMeters * 60
 metersToDeg = 1 / degToMeters
 
